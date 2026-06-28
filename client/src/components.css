@@ -1,0 +1,660 @@
+/* ===== Header ===== */
+.qpay-header {
+  background: linear-gradient(180deg, var(--qpay-navy) 0%, var(--qpay-navy-light) 100%);
+  color: white;
+  padding: 14px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.qpay-header-brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.qpay-header-logo {
+  height: 32px;
+  width: auto;
+  display: block;
+}
+
+.qpay-header-divider {
+  width: 1px;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.qpay-header-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #ffffff;
+  letter-spacing: 0.2px;
+}
+
+.qpay-header-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.qpay-header-link {
+  color: #cfe6f3;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s;
+}
+.qpay-header-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.qpay-header-user {
+  font-size: 14px;
+  color: #e6edf5;
+  font-weight: 500;
+}
+
+/* ===== Buttons ===== */
+.qpay-btn {
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform 0.05s, opacity 0.15s, background 0.15s;
+}
+.qpay-btn:active {
+  transform: scale(0.98);
+}
+.qpay-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.qpay-btn-primary {
+  background: var(--qpay-blue);
+  color: white;
+}
+.qpay-btn-primary:hover:not(:disabled) {
+  background: var(--qpay-blue-dark);
+}
+
+.qpay-btn-secondary {
+  background: var(--qpay-navy);
+  color: white;
+}
+
+.qpay-btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+.qpay-btn-ghost:hover {
+  background: var(--surface);
+}
+
+.qpay-btn-ghost-light {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.qpay-btn-ghost-light:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.qpay-btn-block {
+  width: 100%;
+  padding: 12px;
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+/* ===== Login page ===== */
+.qpay-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #103257 0%, var(--qpay-navy) 60%, #081a30 100%);
+  padding: 20px;
+}
+
+.qpay-login-card {
+  width: 100%;
+  max-width: 400px;
+  background: white;
+  padding: 40px 36px;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-pop);
+  text-align: center;
+}
+
+.qpay-login-logo {
+  height: 48px;
+  margin-bottom: 20px;
+}
+
+.qpay-login-title {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--qpay-navy);
+  margin: 0 0 4px;
+}
+
+.qpay-login-subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.qpay-login-card form {
+  text-align: left;
+}
+
+/* ===== Form fields ===== */
+.qpay-field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 14px 0 6px;
+}
+
+.qpay-input {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  color: var(--text-primary);
+  background: white;
+  transition: border-color 0.15s;
+}
+.qpay-input:focus {
+  border-color: var(--qpay-blue);
+}
+
+.qpay-textarea {
+  resize: vertical;
+}
+
+/* ===== Alerts & toast ===== */
+.qpay-alert {
+  margin-top: 14px;
+  padding: 11px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+}
+.qpay-alert-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+.qpay-alert-success {
+  background: var(--success-bg);
+  color: var(--success);
+}
+
+.qpay-toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 13px 22px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: var(--shadow-pop);
+  z-index: 100;
+  animation: qpay-toast-in 0.2s ease-out;
+}
+.qpay-toast-success {
+  background: var(--success);
+  color: white;
+}
+.qpay-toast-error {
+  background: var(--danger);
+  color: white;
+}
+@keyframes qpay-toast-in {
+  from { opacity: 0; transform: translate(-50%, 10px); }
+  to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+/* ===== Main layout ===== */
+.qpay-main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 28px 20px 60px;
+}
+
+.qpay-page-title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--qpay-navy);
+  margin: 0 0 20px;
+}
+
+/* ===== Room tabs ===== */
+.qpay-room-tabs {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.qpay-room-tab {
+  flex: 1;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: all 0.15s;
+}
+
+.qpay-room-tab-active {
+  background: var(--qpay-navy);
+  color: white;
+  border-color: var(--qpay-navy);
+}
+
+/* ===== Room card ===== */
+.qpay-room-card {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+
+.qpay-room-image {
+  height: 180px;
+  background: linear-gradient(135deg, #1c3b5c, #0b2540);
+  background-size: cover;
+  background-position: center;
+}
+
+.qpay-room-info {
+  padding: 20px 22px;
+}
+
+.qpay-room-info-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.qpay-room-name {
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--qpay-navy);
+  margin: 0;
+}
+
+.qpay-room-seats {
+  font-size: 13.5px;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.qpay-room-location {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ===== Admin form card variant ===== */
+.qpay-admin-form-card {
+  padding: 4px;
+}
+.qpay-admin-form-card .qpay-schedule-title {
+  padding: 18px 20px 4px;
+}
+.qpay-admin-add-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding: 12px 20px 20px;
+}
+.qpay-admin-add-form button {
+  grid-column: span 2;
+}
+.qpay-admin-form-card .qpay-alert {
+  margin: 0 20px 16px;
+}
+
+.qpay-admin-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.qpay-admin-tab {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+.qpay-admin-tab-active {
+  background: var(--qpay-blue);
+  color: white;
+  border-color: var(--qpay-blue);
+}
+
+/* ===== Date navigator ===== */
+.qpay-date-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: white;
+  border-radius: var(--radius-md);
+  padding: 14px 20px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 20px;
+}
+
+.qpay-date-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--qpay-navy);
+}
+
+.qpay-date-arrow {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 18px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.qpay-date-arrow:hover {
+  background: var(--slot-free);
+  color: var(--qpay-blue);
+}
+
+/* ===== Schedule grid ===== */
+.qpay-schedule-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+  margin-bottom: 20px;
+}
+
+.qpay-schedule-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.qpay-schedule-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--qpay-navy);
+  margin: 0;
+}
+
+.qpay-schedule-legend {
+  display: flex;
+  gap: 16px;
+}
+
+.qpay-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.qpay-legend-swatch {
+  width: 13px;
+  height: 13px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.qpay-legend-free {
+  background: var(--slot-free);
+  border: 1px solid var(--slot-free-border);
+}
+.qpay-legend-booked {
+  background: var(--slot-booked);
+  border: 1px solid var(--slot-booked-border);
+}
+
+.qpay-schedule-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qpay-schedule-row {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.qpay-schedule-time {
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  text-align: right;
+}
+
+.qpay-slot {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  padding: 13px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-align: center;
+  border: 1px solid transparent;
+  transition: filter 0.1s;
+}
+.qpay-slot:hover {
+  filter: brightness(0.97);
+}
+
+.qpay-slot-free {
+  background: var(--slot-free);
+  border-color: var(--slot-free-border);
+  color: var(--qpay-blue-dark);
+}
+
+.qpay-slot-booked {
+  background: var(--slot-booked);
+  border-color: var(--slot-booked-border);
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+/* ===== Bookings list ===== */
+.qpay-bookings-list-card {
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 20px 22px;
+}
+
+.qpay-empty-state {
+  color: var(--text-muted);
+  font-size: 14px;
+  padding: 12px 0;
+}
+
+.qpay-booking-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.qpay-booking-row-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qpay-room-pill {
+  background: var(--slot-free);
+  color: var(--qpay-blue-dark);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.qpay-booking-row-meta {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.qpay-booking-row-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.qpay-icon-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.qpay-icon-btn:hover {
+  background: var(--slot-free);
+}
+.qpay-icon-btn-danger:hover {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+/* ===== Modal ===== */
+.qpay-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 37, 64, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 80;
+}
+
+.qpay-modal {
+  background: white;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 440px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: var(--shadow-pop);
+}
+
+.qpay-modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--qpay-navy);
+  margin: 0 0 2px;
+}
+
+.qpay-modal-subtitle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.qpay-modal-time-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.qpay-invitee-row {
+  display: flex;
+  gap: 8px;
+}
+.qpay-invitee-row .qpay-input {
+  flex: 1;
+}
+
+.qpay-invitee-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.qpay-chip {
+  background: var(--slot-free);
+  color: var(--qpay-blue-dark);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 8px 5px 12px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.qpay-chip button {
+  background: none;
+  border: none;
+  color: var(--qpay-blue-dark);
+  font-size: 15px;
+  line-height: 1;
+  padding: 0 2px;
+}
+
+.qpay-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 600px) {
+  .qpay-header {
+    padding: 12px 16px;
+  }
+  .qpay-header-title {
+    font-size: 15px;
+  }
+  .qpay-main {
+    padding: 20px 14px 50px;
+  }
+  .qpay-admin-add-form {
+    grid-template-columns: 1fr;
+  }
+  .qpay-admin-add-form button {
+    grid-column: span 1;
+  }
+  .qpay-modal-time-row {
+    grid-template-columns: 1fr;
+  }
+}
